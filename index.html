@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioMechanic AI - High Precision</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>BioMechanic AI <span class="badge">LIVE</span></h1>
+            <p>Analiza COM i kąta kolana w czasie rzeczywistym</p>
+        </header>
+
+        <main class="main-grid">
+            <div class="video-section">
+                <video id="input_video" style="display:none;"></video>
+                <canvas id="output_canvas"></canvas>
+                <div id="loading-overlay">Inicjalizacja modeli AI...</div>
+            </div>
+
+            <div class="data-section">
+                <div class="stats-card">
+                    <div class="stat">
+                        <label>Kąt kolana</label>
+                        <span id="txt-angle">0.0°</span>
+                    </div>
+                    <div class="stat">
+                        <label>Prędkość COM</label>
+                        <span id="txt-speed">0.0</span>
+                    </div>
+                </div>
+                <div class="chart-box"><canvas id="angleChart"></canvas></div>
+                <div class="chart-box"><canvas id="speedChart"></canvas></div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
